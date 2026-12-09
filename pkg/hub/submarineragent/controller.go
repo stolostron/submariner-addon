@@ -71,6 +71,7 @@ const (
 	OperatorManifestWorkName      = "submariner-operator"
 	SubmarinerCRManifestWorkName  = "submariner-resource"
 	agentRBACFile                 = "manifests/rbac/operatorgroup-aggregate-clusterrole.yaml"
+	submarinerCRAggrClusterRole   = "manifests/rbac/submariner-cr-aggregate-clusterrole.yaml"
 	submarinerCRFile              = "manifests/operator/submariner.io-submariners-cr.yaml"
 	submarinerIPSecPSKSecretFile  = "manifests/operator/submariner-ipsec-psk-secret.yaml"
 	submarinerBrokerSecretFile    = "manifests/operator/submariner-broker-secret.yaml"
@@ -635,7 +636,7 @@ func newSubmarinerManifestWork(managedCluster *clusterv1.ManagedCluster, config 
 
 func newOperatorManifestWork(managedCluster *clusterv1.ManagedCluster, config interface{}, skipOperatorGroup bool,
 ) (*workv1.ManifestWork, error) {
-	files := []string{operatorNamespaceFile, agentRBACFile}
+	files := []string{operatorNamespaceFile, agentRBACFile, submarinerCRAggrClusterRole}
 	clusterProduct := getClusterProduct(managedCluster)
 	if clusterProduct == constants.ProductOCP || clusterProduct == constants.ProductROSA ||
 		clusterProduct == constants.ProductARO || clusterProduct == constants.ProductROKS ||
